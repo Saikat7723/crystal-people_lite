@@ -1,0 +1,479 @@
+.reports {
+  padding-top: 18px;
+  --cool: #1c57d8;
+  font-variant-numeric: tabular-nums;
+}
+.reports .between,
+.rControls,
+.rFilters,
+.rChips,
+.rLegend,
+.rTitle,
+.seg,
+.rLegend span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.reports .between {
+  justify-content: space-between;
+}
+.rHead {
+  margin-bottom: 20px;
+}
+.rHead h2 {
+  margin: 0 0 6px;
+}
+.rHead p {
+  font-size: 13px;
+}
+.reports .rControls > button,
+.rFilters > button,
+.rPick > button,
+.teamAI > button,
+.teamAI .between > button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 13px;
+}
+.reports button {
+  font-weight: 550;
+  transition:
+    background 0.16s,
+    transform 0.16s;
+}
+.reports button:active:enabled {
+  transform: scale(0.98);
+}
+.reports button svg {
+  width: 16px;
+  height: 16px;
+}
+.rFilters {
+  gap: 10px;
+}
+.rPick {
+  position: relative;
+  flex: 1;
+  min-width: 146px;
+}
+.rPick > button {
+  justify-content: space-between;
+  width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.rPick svg {
+  flex: none;
+}
+.rPick [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.rList {
+  position: absolute;
+  top: calc(100% + 5px);
+  width: max(100%, 180px);
+  max-height: 265px;
+  overflow: auto;
+  z-index: 8;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 7px;
+  box-shadow: 0 10px 28px #10265124;
+  animation: drop 0.18s;
+}
+.rList input,
+.rList button {
+  width: 100%;
+  justify-content: space-between;
+}
+.rPeriod {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.rChips button {
+  margin-top: 9px;
+  background: #3888ff15;
+  color: var(--accent);
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.rMetrics,
+.rPair,
+.aiLines {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.rPair {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+.rPair.reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+}
+.manager .reports article {
+  padding: 17px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  animation: employeeRise 0.28s backwards;
+}
+.rMetrics article {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.rMetrics article > svg {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  background: #287aff17;
+  color: #3581fa;
+  padding: 10px;
+  border-radius: 14px;
+}
+.rMetrics article:nth-child(2) > svg {
+  color: #0b9c64;
+  background: #18bd7219;
+}
+.rMetrics article:nth-child(3) > svg {
+  color: #ce7103;
+  background: #ef912418;
+}
+.rMetrics article:last-child > svg {
+  color: #8755e0;
+  background: #8446dd19;
+}
+.rMetrics strong {
+  display: block;
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+  margin: 4px 0;
+}
+.rMetrics article:nth-child(3) strong {
+  font-size: 18px;
+}
+.manager .reports article p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.rMetrics p {
+  font-weight: 600;
+}
+.reports .rTitle {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+.rTitle > svg {
+  color: #3974ed;
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+.manager .reports .rTitle h3 {
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+.seg {
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg);
+  gap: 2px;
+}
+.seg button {
+  padding: 6px 11px;
+  font-size: 12px;
+}
+.manager .seg button[aria-pressed="true"] {
+  color: white;
+  background: #165ce1;
+}
+.rChart {
+  height: 205px;
+  margin: 7px 0;
+  min-width: 0;
+}
+.rLegend {
+  justify-content: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.rLegend button,
+.rLegend button:disabled {
+  padding: 4px;
+  gap: 6px;
+  font-size: 11px;
+  background: transparent;
+  color: var(--text);
+  opacity: 1;
+}
+.rLegend button[aria-pressed="false"] {
+  opacity: 0.48;
+  text-decoration: line-through;
+}
+.rLegend i {
+  display: inline-block;
+  border-radius: 5px;
+  width: 9px;
+  height: 9px;
+}
+.binLabels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.reports .deptLine {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 1fr 42px 65px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px;
+  gap: 6px;
+  text-align: left;
+}
+.deptLine small {
+  display: block;
+  font-size: 10px;
+}
+.track {
+  background: var(--bg);
+  height: 10px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  background: linear-gradient(90deg, #478cff, #1859d9);
+  height: 100%;
+  transform-origin: left;
+  border-radius: 4px;
+}
+.reports .scroll {
+  margin: 14px 0;
+}
+.manager .reports :is(th, td) {
+  padding: 11px 9px;
+  font-size: 12px;
+}
+.reverse tr:last-child td {
+  background: #488bff14;
+  font-weight: 650;
+}
+.reports .bad {
+  background: none;
+}
+.reports .heat {
+  max-height: 310px;
+}
+.heat thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.heat tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--paper);
+}
+.manager .heat td {
+  padding: 3px 4px;
+  border: none;
+}
+.heat td button {
+  width: 100%;
+  min-width: 70px;
+  padding: 7px;
+  border: none;
+  color: #102044;
+  font-size: 12px;
+  border-radius: 6px;
+}
+.heat td button:disabled {
+  opacity: 1;
+  color: var(--muted);
+}
+.heat td button:enabled:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 6px #14235222;
+}
+.manager .teamAI {
+  background: linear-gradient(110deg, #8854ee11, #b477ee1e), var(--paper);
+  border-color: #9e58ff32;
+}
+.teamAI .rTitle svg {
+  color: #8542ed;
+}
+.teamAI .between > button {
+  color: var(--accent);
+}
+.aiLines {
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  margin: 16px 0;
+}
+.aiLines section {
+  background: var(--paper);
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  animation: employeeRise 0.24s backwards;
+}
+.aiLines small {
+  display: block;
+  margin-top: 7px;
+}
+.reports [role="alert"] {
+  color: var(--danger, #db4545);
+  margin: 10px 0;
+}
+.exportModal h2 {
+  font-size: 22px;
+}
+.exportModal .primary {
+  margin-top: 18px;
+}
+.reports .rControls input {
+  max-width: 200px;
+}
+@media (max-width: 1250px) {
+  .rMetrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .reports .rPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rPick {
+    min-width: 185px;
+  }
+}
+@media (max-width: 650px) {
+  .reports .rFilters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rPick {
+    min-width: 0;
+  }
+  .rPick:nth-child(even) .rList {
+    right: 0;
+  }
+  .rPick > button {
+    min-height: 52px;
+    padding: 6px;
+  }
+  .rMetrics article {
+    display: block;
+  }
+  .rMetrics article > svg {
+    height: 30px;
+    width: 30px;
+    padding: 6px;
+  }
+  .rMetrics {
+    gap: 6px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .manager .reports article {
+    padding: 12px;
+  }
+  .rMetrics strong {
+    font-size: 18px;
+  }
+  .rMetrics article:nth-child(3) strong {
+    font-size: 15px;
+  }
+  .reports .deptLine {
+    grid-template-columns: 1.5fr 0.8fr 34px 56px;
+    padding: 6px 0;
+    font-size: 11px;
+  }
+  .reports .rHead h2 {
+    font-size: 23px;
+  }
+  .reports .rControls > * {
+    max-width: 100%;
+  }
+  .rChart {
+    height: 184px;
+  }
+  .reports .rFilters button.primary {
+    padding: 8px;
+  }
+  .reports .rFilters input {
+    width: 100%;
+    min-width: 0;
+  }
+  .reports .rTitle {
+    min-width: 0;
+  }
+  .binLabels {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .manager .reports * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.manager .reports .rControls .primary {
+  background: #1353cf;
+  color: white;
+}
+.manager .reports .rControls .primary:hover:enabled {
+  background: #103ea6;
+}
+.manager .reports .scroll {
+  max-width: 100%;
+  overflow: auto;
+}
+.manager .reports table {
+  width: 100%;
+  white-space: nowrap;
+}
+.manager .reports .heat td button {
+  min-width: 76px;
+}
+.manager .reports .binLabels span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.manager .reports .binLabels b {
+  font-size: 11px;
+  color: var(--text);
+}
+.manager .reports .rList {
+  max-width: calc(100vw - 32px);
+}
+.manager .reports .rPick button {
+  overflow-wrap: anywhere;
+}
+.manager .reports .rControls button:focus-visible {
+  outline: 3px solid #708efc;
+}
+@media (max-width: 650px) {
+  .manager .reports .binLabels {
+    gap: 4px;
+  }
+  .manager .reports .binLabels b {
+    font-size: 9px;
+  }
+  .manager .reports .rFilters .rPick {
+    min-width: 0;
+  }
+  .manager .reports .rHead .rControls {
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,1465 @@
+.manager {
+  --paper: white;
+  --bg: #f5f7fd;
+  --text: #0c1943;
+  --muted: #516180;
+  --line: #e2e7f3;
+  --accent: #133fb8;
+  grid-template-columns: clamp(211px, 16.8vw, 270px) minmax(0, 1fr);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  transition: grid-template-columns 0.25s;
+}
+.manager.night {
+  --paper: #182440;
+  --bg: #101930;
+  --text: #f5f8ff;
+  --muted: #bfceeb;
+  --line: #33405f;
+  --accent: #98bcff;
+  color-scheme: dark;
+}
+.manager :is(article, select, input, textarea, .pop) {
+  background: var(--paper);
+  color: inherit;
+  border-color: var(--line);
+}
+.manager article {
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px #26398009;
+}
+.manager p,
+.manager small {
+  color: var(--muted);
+}
+.manager small {
+  font-size: 11px;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.manager button {
+  transition: background 0.15s;
+  font-size: 13px;
+}
+.manager button:hover:not(:disabled) {
+  background: #5478f01a;
+}
+.manager .primary,
+.manager .primary:hover:not(:disabled) {
+  background: #123aa8;
+  color: white;
+  margin: 0;
+  font-size: 13px;
+  padding: 11px 15px;
+}
+.manager aside {
+  background: linear-gradient(152deg, #0b1939, #172452 78%, #101b40);
+  padding: 24px 14px 12px;
+  gap: 32px;
+  overflow: auto;
+  z-index: 5;
+}
+.manager aside svg {
+  flex-shrink: 0;
+}
+.manager aside .mark {
+  margin-left: 5px;
+  white-space: nowrap;
+}
+.mark strong {
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+.mark > span {
+  font-size: 11px;
+  color: #afbfdf;
+  margin-left: 36px;
+}
+.manager aside small {
+  color: #cfdbff;
+  display: block;
+}
+.manager nav small {
+  padding: 20px 12px 10px;
+  border-top: 1px solid #ffffff24;
+  margin-top: 16px;
+}
+.manager nav button {
+  position: relative;
+  gap: 12px;
+  margin: 3px 0;
+  font-weight: 500;
+  font-size: clamp(13px, 0.96vw, 16px);
+}
+.manager nav button > * {
+  position: relative;
+}
+.manager nav button i,
+.tools button i {
+  position: absolute;
+  inset: 0;
+  background: #213f91;
+  border-radius: 8px;
+}
+.manager nav [aria-current] {
+  background: none;
+}
+.manager nav [aria-current] svg {
+  color: #83c5ff;
+}
+.manager footer button {
+  text-align: left;
+}
+.workspace {
+  min-width: 0;
+}
+.manager .content {
+  padding: 0 clamp(15px, 2vw, 36px) 24px;
+  max-width: 1750px;
+  overflow-wrap: normal;
+}
+.topnav,
+.greet,
+.between,
+.identity,
+.lookup,
+.tools,
+.pager,
+.manager summary,
+.donut,
+.departments button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.topnav {
+  padding: 8px 2vw;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 60px;
+}
+.topnav > span {
+  margin-right: auto;
+}
+.manager .lookup {
+  margin: 0;
+  gap: 0;
+  position: relative;
+}
+.lookup svg {
+  position: absolute;
+  left: 10px;
+  width: 16px;
+}
+.manager .lookup input {
+  margin: 0;
+  padding-left: 34px;
+}
+.manager :is(select, input) {
+  border-radius: 8px;
+  font-size: 13px;
+  padding: 9px 11px;
+}
+.manager summary {
+  cursor: pointer;
+  list-style: none;
+  justify-content: center;
+}
+.manager details {
+  position: relative;
+}
+.pop {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 4;
+  box-shadow: 0 8px 32px #0002;
+  border: 1px solid;
+  border-radius: 10px;
+  min-width: 155px;
+  padding: 5px;
+  animation: drop 0.18s ease-out;
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.pop button {
+  width: 100%;
+  justify-content: start;
+  white-space: nowrap;
+}
+.greet,
+.between {
+  justify-content: space-between;
+}
+.greet {
+  padding: 14px 0 18px;
+}
+.manager .greet h2 {
+  font-size: clamp(23px, 1.95vw, 32px);
+  margin: 0 0 5px;
+  outline: none;
+  font-weight: 750;
+}
+.greet p {
+  font-size: 15px;
+}
+.manager .tiles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.manager .tiles article {
+  padding: 0;
+  margin: 0;
+}
+.manager .tiles button {
+  padding: 16px 14px;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 12px;
+  position: relative;
+}
+.manager .tiles svg {
+  flex-shrink: 0;
+  border-radius: 16px;
+}
+.manager .tiles h3 {
+  font-size: clamp(20px, 1.65vw, 29px);
+  font-weight: 760;
+}
+.manager .tiles p {
+  font-size: clamp(11px, 0.92vw, 15px);
+  white-space: nowrap;
+}
+.manager .tiles small {
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: #14b87518;
+}
+.manager .good {
+  color: #078250;
+  font-weight: 650;
+}
+.manager .bad,
+.manager .tiles .bad {
+  color: #c64721;
+  background: #ff852610;
+  font-weight: 650;
+}
+.night .good {
+  color: #61e8ba;
+}
+.night .bad,
+.night .tiles .bad {
+  color: #ffa577;
+}
+.insights {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 18px;
+}
+.manager article > h3,
+.manager .between h3 {
+  font-size: 17px;
+  font-weight: 720;
+}
+.insights h3 small {
+  font-size: 13px;
+}
+.graph {
+  height: 185px;
+  margin-top: 6px;
+  min-width: 0;
+}
+.manager .between select {
+  padding: 6px 10px;
+}
+.donut {
+  justify-content: space-around;
+  height: calc(100% - 22px);
+  min-height: 172px;
+}
+.donut > div {
+  position: relative;
+}
+.donut > div > b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  pointer-events: none;
+  font-size: 22px;
+}
+.donut button {
+  font-size: 12px;
+  padding: 8px 3px;
+  font-weight: 500;
+  width: 100%;
+  justify-content: start;
+}
+.donut button b {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.donut i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.donut section {
+  flex: 1;
+  max-width: 220px;
+}
+.manager .directory {
+  padding: 0 16px 6px;
+}
+.tools {
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  padding: 7px 0;
+}
+.tools button {
+  position: relative;
+  color: var(--muted);
+  padding: 12px;
+}
+.tools [aria-pressed="true"] {
+  background: transparent;
+  color: var(--accent);
+}
+.tools button i {
+  inset: auto 0 -7px;
+  height: 3px;
+  background: var(--accent);
+}
+.tools select {
+  margin-left: auto;
+}
+.manager :is(td, th) {
+  padding: 7px 10px;
+  font-size: 13px;
+  border-color: var(--line);
+}
+.manager th {
+  background: var(--bg);
+}
+.manager th button {
+  padding: 3px 0;
+  font-size: 12px;
+}
+.manager th svg {
+  width: 12px;
+  color: var(--muted);
+}
+.manager tr:hover {
+  background: #5587ff07;
+}
+.identity small {
+  display: block;
+  font-size: 10px;
+}
+.identity > button {
+  font-size: 12px;
+  min-width: 101px;
+  border-color: var(--line);
+  color: var(--accent);
+}
+.identity summary {
+  border: 1px solid var(--line);
+  padding: 5px;
+  border-radius: 50%;
+}
+.manager .directory tbody tr:nth-last-child(-n + 2) .pop {
+  bottom: 0;
+  top: auto;
+}
+.manager .scroll:has(details[open]) {
+  min-height: 220px;
+}
+.manager .directory tbody tr:first-child .pop {
+  top: 0;
+  bottom: auto;
+}
+.pager {
+  justify-content: flex-end;
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 6px;
+  flex-wrap: wrap;
+}
+.pager span {
+  margin-right: auto;
+}
+.pager select {
+  padding: 6px;
+}
+.departments {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.departments span {
+  min-width: 105px;
+  text-align: left;
+}
+.departments small {
+  display: block;
+}
+.departments progress {
+  flex: 1;
+  min-width: 30px;
+  width: 0;
+}
+.night .metrics,
+.night .coach,
+.night .coach p {
+  background: var(--bg);
+  color: var(--text);
+}
+.skeleton div {
+  height: 96px;
+  background: var(--line);
+  border-radius: 14px;
+  margin-bottom: 18px;
+  animation: pulse 1s alternate infinite;
+}
+.skeleton div + div {
+  height: 260px;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+@media (min-width: 851px) {
+  .manager.mini {
+    grid-template-columns: 78px minmax(0, 1fr);
+  }
+  .mini aside button > span:not(.avatar),
+  .mini .mark span,
+  .mini nav small {
+    display: none;
+  }
+  .mini .mark strong {
+    font-size: 0;
+  }
+  .mini aside button {
+    justify-content: center;
+    padding: 13px 0;
+  }
+}
+@media (max-width: 1270px) {
+  .manager .tiles svg {
+    width: 34px;
+    height: 34px;
+    padding: 6px;
+  }
+  .manager .tiles small {
+    position: static;
+    margin-left: auto;
+  }
+  .manager .tiles button {
+    padding: 12px 9px;
+    gap: 6px;
+  }
+  .insights {
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .donut {
+    gap: 3px;
+  }
+  .donut button {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 1120px) {
+  .manager .tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+  .insights {
+    grid-template-columns: 1fr;
+  }
+  .manager .topnav > span {
+    display: none;
+  }
+  .lookup {
+    flex: 1;
+  }
+  .manager .tiles small {
+    position: static;
+  }
+  .manager .tiles button {
+    padding: 13px;
+  }
+  .donut {
+    justify-content: center;
+    gap: 35px;
+  }
+}
+@media (max-width: 850px) {
+  .manager {
+    display: block;
+  }
+  .manager aside {
+    padding: 10px;
+    margin: 0;
+    gap: 6px;
+    position: relative;
+  }
+  .manager footer {
+    right: 8px;
+    top: 8px;
+    display: flex;
+  }
+  .manager footer button {
+    padding: 5px;
+  }
+  .manager footer button span:not(.avatar),
+  .manager nav small,
+  .mini nav,
+  .manager .mark span {
+    display: none;
+  }
+  .manager .mark {
+    height: 40px;
+  }
+  .manager nav button {
+    padding: 10px;
+  }
+  .topnav {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .lookup {
+    order: 6;
+    flex-basis: 100%;
+  }
+  .topnav input[type="month"] {
+    flex: 1;
+    min-width: 0;
+  }
+  .greet {
+    align-items: start;
+    flex-direction: column;
+  }
+  .manager .tiles {
+    gap: 8px;
+  }
+  .manager .tiles button {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+  .manager .tiles svg {
+    width: 27px;
+    height: 27px;
+  }
+  .manager .tiles small {
+    display: none;
+  }
+  .tools button {
+    font-size: 11px;
+    padding: 9px 4px;
+  }
+  .tools select {
+    margin: 0;
+  }
+  .manager .directory {
+    padding: 0 9px;
+  }
+  .manager article {
+    padding: 12px;
+  }
+  .donut {
+    gap: 5px;
+  }
+  .graph {
+    height: 210px;
+  }
+  .manager .between h3 {
+    font-size: 15px;
+  }
+  .manager .pop {
+    max-width: 210px;
+  }
+  .manager .split {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .manager,
+  .manager * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.coachPage{padding:4px 0 28px}.coachHead,.coachFilters,.coachStats,.coachColumns,.actionGrid{display:grid;gap:14px}.coachHead{grid-template-columns:1fr auto;align-items:center;margin-bottom:18px}.eyebrow{color:#7950d7;font-size:11px;font-weight:750;letter-spacing:.14em}.coachHead h2{margin:5px 0;font-size:28px}.coachHead p{margin:0}.coachHead button{display:flex;align-items:center;gap:8px}.coachFilters{grid-template-columns:minmax(220px,280px) minmax(180px,240px) 1fr;align-items:end;margin-bottom:18px}.coachFilters label{margin:0}.coachFilters select{display:block;width:100%;margin-top:6px}.coachFilters>span{color:var(--muted);font-size:12px;padding:12px 0}.coachStats{grid-template-columns:repeat(3,1fr);margin-bottom:15px}.coachStats article{padding:16px}.coachStats article span{font-size:12px;color:var(--muted)}.coachStats strong{display:block;font-size:24px;margin:5px 0}.coachStats small{font-size:12px;color:var(--muted)}.coachStats progress{width:100%;accent-color:#8059dd}.coachEvidence,.coachPrompt,.coachQuestions,.coachSummary{margin-bottom:15px}.coachEvidence h3,.coachPrompt h3,.coachQuestions h3{font-size:16px}.coachMonths{display:flex;gap:6px;flex-wrap:wrap}.coachMonths span{padding:7px 9px;border-radius:8px;background:var(--bg);font-size:11px;color:var(--muted)}.coachPrompt{display:flex;gap:14px;align-items:center;background:linear-gradient(110deg,#8059dd14,#4d7fff0c)!important;border-color:#9d76e635!important}.coachPrompt>svg{color:#8059dd;flex:none}.coachColumns{grid-template-columns:repeat(3,1fr);margin-bottom:15px}.coachColumns article{min-height:150px}.coachColumns h3,.coachSummary h3,.coachPage article>h3{font-size:16px;display:flex;gap:8px;align-items:center}.coachColumns ul{margin:12px 0 0;padding-left:20px}.coachColumns li+li{margin-top:8px}.coachSummary{border-color:#9364e646!important;background:linear-gradient(115deg,#9b68ec16,#ffffff)!important}.night .coachSummary{background:#202a4b!important}.coachSummary small{color:var(--muted)}.actionGrid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.coachAction{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.coachAction>b{display:block}.coachAction>small{color:#8059dd;font-weight:650}.coachAction p{font-size:12px}.coachAction ol{padding-left:18px;font-size:12px}.coachAction li+li{margin-top:5px}.coachAction>span{display:flex;gap:5px;color:#08774f;font-size:11px;align-items:flex-start}.coachAction>span svg{width:14px;flex:none}.coachQuestions h3 svg{color:#8059dd}.coachQuestions>div{display:flex;gap:7px;flex-wrap:wrap}.coachQuestions button{font-size:12px;border:1px solid var(--line);background:var(--paper);padding:9px 11px}.coachError{color:#c74646!important}.coachEmpty{text-align:center;padding:60px 20px!important}.coachEmpty>svg{color:#8059dd;width:36px;height:36px}.coachEmpty h3{margin:10px 0}.coachPage .spin{animation:rotateIcon .75s linear infinite}
+@media(max-width:850px){.coachHead{grid-template-columns:1fr}.coachHead button{justify-self:start}.coachFilters{grid-template-columns:1fr 1fr}.coachFilters>span{grid-column:1/-1}.coachColumns{grid-template-columns:1fr}.coachHead h2{font-size:24px}}
+@media(max-width:520px){.coachFilters,.coachStats{grid-template-columns:1fr}.coachStats article{padding:13px}.coachMonths{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){.coachPage *{animation:none!important;transition:none!important}}
+
+.manager .donut button {
+  font-size: clamp(12px, 0.95vw, 15px);
+}
+.manager .graph .recharts-legend-item svg {
+  width: 10px;
+  height: 10px;
+}
+.manager .departments progress {
+  accent-color: #415bd5;
+}
+.manager .manager-name {
+  white-space: normal;
+}
+.manager .topnav {
+  position: relative;
+  z-index: 3;
+}
+.manager .tiles article:nth-child(3) small.good {
+  color: #087c50;
+}
+.manager .directory tr:nth-child(-n + 2) .pop {
+  top: 0;
+  bottom: auto;
+}
+@media (max-width: 650px) {
+  .manager .tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  .manager .tools button {
+    padding: 8px 2px;
+  }
+  .manager .tools select {
+    grid-column: span 2;
+  }
+  .manager .tools .primary {
+    font-size: 11px;
+  }
+  .manager .tools .primary svg {
+    display: none;
+  }
+  .manager .pager span {
+    display: none;
+  }
+  .manager .pager {
+    gap: 5px;
+    justify-content: center;
+  }
+  .manager .directory table,
+  .manager .directory tbody {
+    display: block;
+  }
+  .manager .directory thead {
+    display: block;
+    overflow: auto;
+  }
+  .manager .directory thead tr {
+    display: flex;
+  }
+  .manager .directory thead th:last-child {
+    display: none;
+  }
+  .manager .directory tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .manager .directory tbody td {
+    border: 0;
+    display: block;
+    padding: 5px;
+    font-size: 12px;
+  }
+  .manager .directory tbody td:first-child,
+  .manager .directory tbody td:last-child {
+    grid-column: span 2;
+  }
+  .manager .directory tbody td:nth-child(3):before {
+    content: "Last review ";
+  }
+  .manager .directory tbody td:nth-child(4):before {
+    content: "Score ";
+  }
+  .manager .directory tbody td:nth-child(5):before {
+    content: "Trend ";
+  }
+  .manager .directory tbody td:nth-child(6) {
+    grid-area: 1/2;
+    text-align: right;
+    align-self: center;
+  }
+  .manager .directory tbody td:first-child {
+    grid-area: 1/1;
+  }
+  .manager .directory tbody td:last-child > div > button {
+    flex: 1;
+  }
+  .manager .directory tbody tr .pop {
+    top: auto;
+    bottom: 0;
+  }
+  .manager .identity {
+    gap: 5px;
+  }
+  .manager .departments {
+    grid-template-columns: 1fr;
+  }
+  .manager .donut > div {
+    zoom: 0.85;
+  }
+}
+
+.manager .directory {
+  padding: 0 18px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.directory .tools {
+  margin-bottom: 14px;
+  padding: 10px 0;
+  gap: 10px;
+}
+.directory .tools button i {
+  bottom: -10px;
+}
+.directory .countBadge {
+  font-size: 11px;
+  background: var(--bg);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 3px 6px;
+}
+.directory [aria-pressed="true"] .countBadge,
+.pageLinks [aria-current] {
+  background: #406aff1a;
+  color: var(--accent);
+}
+.directory th:first-child {
+  border-radius: 8px 0 0 8px;
+}
+.directory th:last-child {
+  border-radius: 0 8px 8px 0;
+}
+.directory th button {
+  color: var(--muted);
+  font-weight: 600;
+}
+.directory th:not([aria-sort="none"]) button,
+.directory th:not([aria-sort="none"]) svg {
+  color: var(--accent);
+}
+.directory tbody td {
+  padding: 11px 10px;
+}
+.directory tbody tr {
+  transition: background 0.15s;
+}
+.directory tbody tr:hover {
+  background: #4364df09;
+}
+.directory .identity b {
+  font-weight: 620;
+  font-size: 14px;
+}
+.directory .identity small {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 450;
+}
+.directory .avatar {
+  width: 37px;
+  height: 37px;
+  font-size: 13px;
+  border-radius: 13px;
+}
+.directory [data-tone="0"] .avatar {
+  background: #ede6ff;
+  color: #6a35ac;
+}
+.directory [data-tone="1"] .avatar {
+  background: #ffeadc;
+  color: #994412;
+}
+.directory [data-tone="2"] .avatar {
+  background: #e1eaff;
+  color: #214caa;
+}
+.directory [data-tone="3"] .avatar {
+  background: #d5f6ef;
+  color: #126558;
+}
+.directory [data-tone="4"] .avatar {
+  background: #ffe4ee;
+  color: #9d235c;
+}
+.directory [data-tone="5"] .avatar {
+  background: #dff3ff;
+  color: #17517b;
+}
+.rating {
+  display: inline-grid;
+  gap: 4px;
+  min-width: 65px;
+}
+.rating small {
+  font-size: 12px;
+}
+.rating > span {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+}
+.rating i {
+  display: block;
+  height: 100%;
+  background: #5575ed;
+  border-radius: inherit;
+}
+.directory td.bad {
+  background: transparent;
+}
+.directory .delta,
+.directory .done,
+.directory .pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+.directory .delta:not(.good .delta, .bad .delta),
+.noScore {
+  color: var(--muted);
+}
+.directory .delta svg {
+  width: 16px;
+}
+.directory :is(.done, .pending) svg {
+  width: 14px;
+  height: 14px;
+}
+.directory .done {
+  color: #067451;
+  background: #def8ee;
+}
+.directory .pending {
+  color: #95510b;
+  background: #fff2d8;
+}
+.directory .identity button svg,
+.directory .pager svg {
+  width: 15px;
+  height: 15px;
+}
+.directory .identity > button {
+  min-width: 118px;
+  padding: 8px 10px;
+  border-color: var(--line);
+}
+.directory tr:has(.pending) .identity > button {
+  background: #3963ed0d;
+  border-color: #678ff54d;
+}
+.directory .identity > button:hover {
+  background: #1746b7 !important;
+  color: white;
+}
+.directory .identity summary {
+  border: 0;
+  color: var(--muted);
+  border-radius: 8px;
+}
+.directory .identity summary:hover,
+.directory details[open] summary {
+  background: var(--bg);
+}
+.directory .pop {
+  padding: 6px;
+}
+.directory .pop button {
+  border: none;
+}
+.directory .pager {
+  padding-top: 9px;
+}
+.pageLinks {
+  display: flex;
+  gap: 3px;
+}
+.directory .pager button {
+  height: 32px;
+  min-width: 32px;
+  font-size: 12px;
+  padding: 5px;
+  gap: 4px;
+}
+@media (max-width: 850px) {
+  .directory .tools {
+    gap: 5px;
+  }
+  .directory .tools button {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .directory .tools button i {
+    bottom: -4px;
+  }
+  .directory .countBadge {
+    padding: 1px 3px;
+  }
+}
+@media (max-width: 650px) {
+  .manager .directory {
+    padding: 0 10px 8px;
+  }
+  .directory tbody td {
+    padding: 6px;
+  }
+  .directory .identity b {
+    font-size: 12px;
+  }
+  .directory .avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 11px;
+    flex: none;
+  }
+  .directory .pageLinks,
+  .directory .pager svg {
+    display: none;
+  }
+  .directory .tools {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .directory .identity > button {
+    min-width: 0;
+  }
+  .directory .pager {
+    justify-content: space-between;
+  }
+}
+
+@keyframes employeeRise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+.employeesPage .greet,
+.employeesPage .tiles article,
+.employeesPage .directory,
+.profileEvidence > *,
+.staffHeader,
+.coach > p,
+.coach > ol {
+  animation: employeeRise 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.employeesPage .tiles article:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.employeesPage .tiles article:nth-child(2),
+.profileEvidence > h3,
+.coach > p:nth-of-type(2) {
+  animation-delay: 0.11s;
+}
+.employeesPage .tiles article:nth-child(3),
+.profileEvidence > button,
+.coach > p:nth-of-type(3) {
+  animation-delay: 0.17s;
+}
+.employeesPage .tiles article:nth-child(4),
+.coach > ol {
+  animation-delay: 0.23s;
+}
+.employeesPage .directory {
+  animation-delay: 0.28s;
+}
+.manager .tiles article {
+  overflow: hidden;
+  transition:
+    translate 0.17s,
+    border-color 0.18s,
+    background 0.2s;
+}
+.manager .tiles article:hover {
+  translate: 0 -2px;
+  border-color: #92acf5;
+}
+.kpiProgress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: #27b687;
+  transform-origin: left;
+}
+.tiles article:nth-child(3) .kpiProgress {
+  background: #f5aa40;
+}
+.tiles article:last-child .kpiProgress {
+  background: #9167ec;
+}
+.manager .lookup input {
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.manager .lookup input:focus {
+  border-color: #668bee;
+  box-shadow: 0 0 0 3px #447afb24;
+  outline: 0;
+}
+.manager .tools button {
+  transition:
+    color 0.22s,
+    background 0.22s;
+}
+.manager .tools button[aria-pressed="true"] {
+  background: #5276ee0c;
+}
+.manager .tools .choiceTrigger {
+  margin-left: auto;
+}
+.manager .choiceTrigger,
+.selectionTools .exportRows {
+  border: 1px solid var(--line);
+  font-weight: 500;
+  padding: 9px 11px;
+  background: var(--paper);
+  color: var(--text);
+}
+.choiceTrigger svg,
+.filterChips svg,
+.selectionTools svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.18s;
+}
+.choiceTrigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.manager .directory .identity .moreTrigger {
+  min-width: 30px;
+  width: 32px;
+  padding: 6px;
+  border: 0;
+  color: var(--muted);
+}
+.manager .identity .staffName {
+  display: block;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  text-align: left;
+  font-size: inherit;
+  font-weight: inherit;
+  white-space: normal;
+}
+.manager .staffName:hover {
+  text-decoration: underline;
+  color: var(--accent);
+}
+.rowPopup {
+  position: fixed;
+  z-index: 55;
+  min-width: 165px;
+  max-width: calc(100vw - 12px);
+  max-height: calc(100dvh - 12px);
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid #8297ad42;
+  background: white;
+  color: #13254a;
+  padding: 6px;
+  box-shadow: 0 10px 32px #0d20462a;
+}
+.rowPopup.night {
+  background: #192944;
+  color: white;
+}
+.rowPopup button {
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.rowPopup button[aria-pressed="true"],
+.rowPopup button:hover {
+  background: #598aff22;
+  color: inherit;
+}
+.rowPopup svg {
+  width: 16px;
+}
+.selectionTools,
+.filterChips {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.selectionTools .exportRows {
+  margin-left: auto;
+}
+.manager input.pickRow {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border: 1px solid #a3afc3;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.manager .pickRow:is(:checked, :indeterminate) {
+  background: #244dc4;
+  border-color: #244dc4;
+}
+.pickRow:before {
+  content: "";
+  height: 9px;
+  width: 5px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.16s;
+}
+.pickRow:checked:before {
+  transform: rotate(45deg) scale(1);
+}
+.pickRow:indeterminate:before {
+  width: 8px;
+  height: 0;
+  border-width: 2px 0 0;
+  transform: scale(1);
+}
+.manager .filterChips button {
+  font-size: 12px;
+  padding: 5px 9px;
+  background: #628cff19;
+  color: var(--accent);
+}
+.filterChips:empty {
+  display: none;
+}
+.directory .pager button {
+  position: relative;
+  isolation: isolate;
+}
+.pageLinks button i {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: #406aff22;
+  z-index: -1;
+}
+.manager .pageLinks [aria-current] {
+  background: none;
+}
+.manager .pager button:enabled:hover {
+  background: #3f71df17;
+}
+.manager .directory table {
+  table-layout: fixed;
+  min-width: 930px;
+}
+.directory th:first-child {
+  width: 23%;
+}
+.directory th:nth-child(2) {
+  width: 14%;
+}
+.directory th:nth-child(3),
+.directory th:nth-child(4) {
+  width: 13%;
+}
+.directory th:nth-child(5) {
+  width: 10%;
+}
+.directory th:nth-child(6) {
+  width: 12%;
+}
+.directory th:last-child {
+  width: 175px;
+}
+.manager .directory .scroll {
+  min-height: calc(40px + var(--rowCount) * 60px);
+}
+.directory .scroll:has(+ p) {
+  min-height: 0;
+}
+.manager .directory .scroll + p {
+  padding: 32px;
+  text-align: center;
+}
+.manager .directory td {
+  white-space: normal;
+}
+.manager .identity b {
+  overflow-wrap: anywhere;
+}
+.manager .directory .done,
+.manager .directory .pending,
+.directory .identity > button {
+  white-space: nowrap;
+}
+.manager .staffDrawer {
+  margin: 0;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  overflow: hidden;
+}
+.staffDrawer::backdrop {
+  background: transparent;
+}
+.staffDrawer[open] {
+  background: #03153959;
+}
+body:has(.staffDrawer[open]) {
+  overflow: hidden;
+}
+.sheet {
+  width: min(530px, 100%);
+  height: 100%;
+  margin-left: auto;
+  background: var(--bg);
+  padding: 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: -8px 0 40px #12234221;
+}
+.sheet h2 {
+  font-size: 23px;
+}
+.sheet h3 {
+  font-size: 17px;
+}
+.sheet .between {
+  margin-bottom: 18px;
+}
+.sheet form,
+.staffHeader,
+.profileEvidence > button,
+.persisted {
+  padding: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 10px 0;
+}
+.staffHeader,
+.staffStats,
+.persisted {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.staffStats article {
+  flex: 1;
+  font-size: 12px;
+}
+.staffStats h3 {
+  margin-top: 6px;
+}
+.profileEvidence > button {
+  width: 100%;
+  justify-content: space-between;
+}
+.staffDrawer .persisted {
+  color: #088654;
+}
+.manager fieldset button {
+  transition:
+    background 0.17s,
+    color 0.17s,
+    scale 0.17s;
+}
+.manager fieldset button[aria-pressed="true"] {
+  scale: 1.06;
+}
+.manager .sheet fieldset button {
+  width: 35px;
+}
+.manager .sheet [role="alert"] {
+  color: #c74833;
+}
+.coach .lucide-sparkles {
+  animation: shine 0.5s ease-out;
+}
+@keyframes shine {
+  50% {
+    transform: rotate(12deg) scale(1.12);
+  }
+}
+.insightLoading i {
+  display: block;
+  height: 52px;
+  margin: 12px 0;
+  border-radius: 10px;
+  background: #8983df2b;
+  animation: pulse 0.95s alternate infinite;
+}
+.manager,
+.manager article,
+.manager .topnav,
+.manager .directory th {
+  transition-property:
+    background-color, color, border-color, grid-template-columns, translate;
+  transition-duration: 0.22s;
+}
+.manager aside nav button span {
+  white-space: normal;
+  text-align: left;
+}
+.manager aside {
+  overflow-x: hidden;
+}
+.manager .mark strong {
+  white-space: normal;
+}
+@media (max-width: 850px) {
+  .manager aside nav button {
+    flex-shrink: 0;
+  }
+  .manager .tools .choiceTrigger {
+    margin: 0;
+    font-size: 12px;
+  }
+  .manager .sheet {
+    padding: 16px;
+  }
+}
+@media (max-width: 650px) {
+  .manager .directory table {
+    min-width: 0;
+  }
+  .manager .directory th {
+    width: auto !important;
+  }
+  .manager .directory .scroll {
+    min-height: 0;
+  }
+  .directory .tools .choiceTrigger {
+    grid-column: span 2;
+  }
+  .manager .sheet {
+    width: 100%;
+  }
+  .staffStats article {
+    padding: 9px;
+  }
+  .staffStats h3 {
+    font-size: 14px;
+  }
+  .manager .directory .identity .moreTrigger {
+    flex: 0 0 32px;
+  }
+  .directory tbody td:first-child {
+    grid-area: 1/1/2/3;
+    padding-right: 115px;
+  }
+  .manager .directory thead th {
+    white-space: nowrap;
+  }
+  .manager .directory .staffName {
+    white-space: normal;
+  }
+  .manager .directory .identity > button {
+    min-width: 0;
+  }
+  .manager .sheet fieldset button {
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .manager *,
+  .manager,
+  .coach *,
+  .rowPopup *,
+  .spin,
+  .pickRow:before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (min-width: 1121px) {
+  .manager .lookup input {
+    width: 290px;
+  }
+}
+.manager .directory .scroll:has(+ p) {
+  min-height: 0;
+}
+.manager .directory .scroll + p {
+  min-height: calc(var(--rowCount, 5) * 60px);
+  padding: 32px;
+}
+.manager .filterChips button {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.manager .directory .tools .choiceTrigger {
+  white-space: nowrap;
+}
+.manager .directory .selectionTools {
+  min-height: 40px;
+}
+.manager .staffDrawer [role="alert"] {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1121px) {
+  .employeesPage .directory {
+    position: relative;
+  }
+  .employeesPage .filterChips {
+    position: absolute;
+    right: 150px;
+    top: 82px;
+    max-width: 42%;
+    flex-wrap: nowrap;
+  }
+  .employeesPage .filterChips button {
+    white-space: nowrap;
+    max-width: 170px;
+    overflow: hidden;
+    justify-content: start;
+  }
+}
+@media (max-width: 650px) {
+  .manager .directory .scroll + p {
+    min-height: 120px;
+  }
+}

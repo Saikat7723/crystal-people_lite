@@ -1,0 +1,526 @@
+.reviewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  gap: 20px;
+  align-items: start;
+}
+.manager .reviewBack,
+.reviewIndex button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 11px 16px;
+}
+.manager .reviewIndex button {
+  width: 100%;
+  justify-content: start;
+  margin-top: 10px;
+}
+.reviewIndex span:last-child {
+  margin-left: auto;
+}
+.reviewPicker {
+  position: relative;
+  z-index: 2;
+}
+.manager .reviewPicker button {
+  width: 100%;
+  text-align: left;
+  justify-content: start;
+  gap: 14px;
+  padding: 10px 6px;
+}
+.reviewPicker button > svg {
+  margin-left: auto;
+  flex: none;
+}
+.reviewPicker :is(img, .avatar) {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex: none;
+  font-size: 20px;
+}
+.reviewPicker strong {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+}
+.reviewPicker button div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reviewPicker p {
+  font-size: 13px;
+  margin: 3px 0;
+}
+.reviewPicker p svg {
+  display: inline;
+  width: 14px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.reviewChoices {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  max-height: 340px;
+  overflow: auto;
+  background: var(--paper);
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 10px 32px #082d5726;
+}
+.reviewChoices label {
+  margin: 0;
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+}
+.reviewChoices label svg {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+}
+.reviewChoices label input {
+  padding-left: 35px;
+  margin: 0;
+}
+.reviewChoices :is(img, .avatar) {
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+}
+.reviewChoices button ~ p {
+  display: none;
+}
+.personReview dl {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  margin: 14px 0;
+}
+.personReview dt {
+  color: var(--muted);
+}
+.personReview dd {
+  font-weight: 600;
+  margin-top: 4px;
+}
+.manager .personReview h3,
+.personReview .between h3 {
+  font-size: 15px;
+}
+.personReview > h3,
+.personReview .between {
+  border-top: 1px solid var(--line);
+  margin: 18px 0 12px;
+  padding-top: 18px;
+}
+.personReview .between {
+  flex-wrap: wrap;
+}
+.personReview .between button {
+  color: var(--accent);
+  padding: 0;
+  font-size: 12px;
+}
+.personPlot {
+  height: 192px;
+}
+.manager .pastRow {
+  width: 100%;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 12px;
+  padding: 11px 0;
+  font-weight: 500;
+}
+.pastRow svg {
+  width: 16px;
+}
+.monthHeading,
+.overall,
+.ratingTitle,
+.stars > div,
+.reviewActions,
+.suggestActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.monthHeading {
+  padding: 3px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.monthHeading > svg {
+  color: var(--accent);
+  width: 22px;
+  height: 22px;
+}
+.monthHeading h3 {
+  font-size: 18px;
+}
+.monthHeading span {
+  margin-left: auto;
+  font-size: 12px;
+}
+.reviewEditor fieldset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-color: var(--line);
+  padding: 16px 0;
+}
+.reviewEditor fieldset > div {
+  margin: 0;
+}
+.ratingTitle > svg {
+  width: 39px;
+  height: 39px;
+  padding: 9px;
+  background: #4581ff17;
+  color: var(--accent);
+  border-radius: 12px;
+  flex: none;
+}
+.ratingTitle b {
+  font-size: 15px;
+}
+.manager .reviewEditor p {
+  font-size: 12px;
+  line-height: 1.55;
+}
+.stars > div {
+  gap: 3px;
+}
+.manager .reviewEditor .stars button {
+  width: 30px;
+  height: 32px;
+  background: none;
+  padding: 0;
+  border: 0;
+  color: #9aaacc;
+  scale: 1;
+}
+.stars button svg {
+  width: 23px;
+  height: 23px;
+  transition:
+    transform 0.18s,
+    fill 0.18s;
+}
+.manager .stars button.rated svg,
+.manager .stars button:hover svg {
+  fill: var(--accent);
+  color: var(--accent);
+}
+.stars output {
+  min-width: 60px;
+  padding: 5px 8px;
+  border-radius: 9px;
+  background: var(--bg);
+  font-weight: 650;
+  font-size: 13px;
+  text-align: center;
+  margin-left: 8px;
+}
+.stars small {
+  display: block;
+  text-align: right;
+  margin-top: 3px;
+}
+.overall {
+  background: linear-gradient(105deg, #4c98ff1a, #3a82fd2e);
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  margin: 17px 0 8px;
+}
+.overall strong {
+  margin-left: auto;
+  font-size: 20px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.reviewEditor label {
+  font-weight: 650;
+}
+.reviewEditor label span,
+.manager .reviewEditor [role="alert"] {
+  color: #dc4858;
+}
+.reviewEditor textarea {
+  font-size: 14px;
+  resize: vertical;
+  min-height: 104px;
+  line-height: 1.6;
+  border-color: var(--line);
+  outline-color: var(--accent);
+}
+.reviewEditor textarea[aria-invalid="true"] {
+  border-color: #dc4858;
+}
+.reviewEditor small {
+  white-space: nowrap;
+}
+.assistantBox {
+  margin: 18px 0;
+  padding: 12px;
+  border: 1px solid #a589f735;
+  background: linear-gradient(110deg, #9665ff14, #9162fc09);
+  border-radius: 12px;
+}
+.manager .assistantBox > button {
+  width: 100%;
+  padding: 4px;
+  justify-content: start;
+  color: #6631ba;
+}
+.manager.night .assistantBox > button {
+  color: #cfb4ff;
+}
+.assistantBox button svg:last-child {
+  margin-left: auto;
+}
+.assistantBox [aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.assistantBox p {
+  margin: 8px 0;
+}
+.suggestActions {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.manager .suggestActions button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+.compareText {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+  margin-top: 15px;
+  font-size: 14px;
+}
+.compareText label {
+  margin: 0;
+}
+.reviewText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+  max-height: 32dvh;
+  overflow: auto;
+}
+.reviewActions {
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  flex-wrap: wrap;
+}
+.reviewActions button {
+  border: 1px solid var(--line);
+  padding: 11px 16px;
+}
+.manager .reviewConfirm {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--text);
+  width: min(460px, 94vw);
+  padding: 24px;
+  max-height: 92dvh;
+}
+.reviewConfirm::backdrop {
+  background: #04163a88;
+  backdrop-filter: blur(3px);
+}
+.reviewConfirm h2 {
+  font-size: 22px;
+}
+.reviewConfirm .between {
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+}
+.reviewConfirm p {
+  margin: 12px 0;
+}
+.manager .sheet .reviewEditor fieldset {
+  display: block;
+}
+.sheet .stars {
+  margin-top: 10px !important;
+}
+.sheet .stars > div {
+  justify-content: end;
+}
+.manager .sheet .stars button {
+  width: 30px;
+}
+.manager .sheet .compareText {
+  grid-template-columns: 1fr;
+}
+.manager .greet:has(.reviewBack) {
+  animation: employeeRise 0.22s ease-out;
+}
+.manager .mark strong {
+  line-height: 1.25;
+}
+.manager aside nav button span {
+  min-width: 0;
+}
+@media (max-width: 1150px) {
+  .reviewGrid {
+    grid-template-columns: minmax(284px, 35fr) minmax(0, 65fr);
+    gap: 12px;
+  }
+  .reviewEditor .stars {
+    margin-left: auto;
+  }
+  .manager .personReview {
+    padding: 12px;
+  }
+}
+@media (max-width: 1000px) {
+  .reviewGrid {
+    grid-template-columns: 100%;
+  }
+  .reviewEditor .compareText {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 850px) {
+  .manager nav {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .manager nav button span {
+    white-space: nowrap;
+  }
+  .manager .reviewEditor fieldset div {
+    margin-top: 0;
+  }
+  .reviewEditor textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 550px) {
+  .manager .reviewEditor .stars button {
+    width: 27px;
+  }
+  .stars > div {
+    margin: 0;
+    gap: 0;
+  }
+  .overall {
+    padding: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .overall strong {
+    font-size: 16px;
+  }
+  .monthHeading h3 {
+    font-size: 15px;
+  }
+  .manager .reviewEditor .between {
+    flex-wrap: wrap;
+  }
+  .manager .sheet form {
+    padding: 10px;
+  }
+  .reviewEditor fieldset {
+    min-width: 0;
+  }
+  .reviewEditor .stars {
+    margin-inline: auto;
+  }
+  .manager .reviewConfirm {
+    padding: 16px;
+  }
+  .manager .reviewIndex button {
+    flex-wrap: wrap;
+  }
+  .manager .pastRow {
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .manager .greet:has(.reviewBack) {
+    animation: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .manager:not(.mini) aside nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    overflow: visible;
+  }
+  .manager aside nav button {
+    margin: 0;
+    padding: 8px 5px;
+    justify-content: flex-start;
+    gap: 6px;
+    font-size: 12px;
+    min-width: 0;
+  }
+  .manager aside nav button span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .manager aside nav button svg {
+    width: 16px;
+  }
+}
+@media (max-width: 570px) {
+  .manager:not(.mini) aside nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.manager .reviewConfirm .primary:disabled {
+  background: #123aa8;
+  color: white;
+  opacity: 1;
+  cursor: progress;
+}
+.reviewConfirm .primary {
+  min-width: 176px;
+}
+.savedNotice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 14px;
+  background: #10966714;
+  border: 1px solid #10966740;
+  margin: 18px 0;
+  padding: 22px;
+}
+.savedNotice svg {
+  height: 40px;
+  width: 40px;
+  flex: none;
+}
+.savedNotice strong {
+  color: #08774f;
+  font-size: 17px;
+}
+.night .savedNotice strong {
+  color: #62e5b6;
+}

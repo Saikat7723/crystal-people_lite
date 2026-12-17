@@ -1,0 +1,408 @@
+.dpTrigger,
+.dpPanel {
+  --dp-bg: white;
+  --dp-text: #142750;
+  --dp-soft: #566989;
+  --dp-edge: #dbe3f0;
+  --dp-hover: #f1f5fc;
+  --dp-on: #eaf1ff;
+  --dp-blue: #144ec4;
+  --dp-ring: #3d79ef25;
+}
+.night .dpTrigger,
+.dpPanel.dpNight {
+  --dp-bg: #1a2946;
+  --dp-text: #f3f6ff;
+  --dp-soft: #b1c5e3;
+  --dp-edge: #3c4f70;
+  --dp-hover: #243958;
+  --dp-on: #25457d;
+  --dp-blue: #a8caff;
+  --dp-ring: #6699ff38;
+  color-scheme: dark;
+}
+body button.dpTrigger,
+.manager button.dpTrigger,
+.reports .rControls button.dpTrigger,
+.manager .rFilters button.dpTrigger {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 9px;
+  background: var(--dp-bg);
+  color: var(--dp-text);
+  border: 1px solid var(--dp-edge);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px #101e3c08;
+  padding: 0 12px;
+  min-height: 40px;
+  min-width: 0;
+  max-width: 100%;
+  font:
+    530 13px/1.35 Inter,
+    sans-serif;
+  text-align: left;
+  transition:
+    box-shadow 0.16s,
+    border-color 0.16s,
+    background 0.16s,
+    transform 0.16s;
+}
+body .dpTrigger > span:not(.dpBadge) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+body .dpTrigger svg,
+.manager button.dpTrigger svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--dp-soft);
+  transition: transform 0.18s;
+}
+body .dpTrigger svg:last-child {
+  margin-left: auto;
+}
+body button.dpTrigger[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+  color: var(--dp-blue);
+}
+body button.dpTrigger:enabled:hover {
+  border-color: #8ca9de;
+  background: var(--dp-bg);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px #102e6914;
+}
+body button.dpTrigger:is(:focus-visible, [aria-expanded="true"]) {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--dp-ring);
+  border-color: #5485e8;
+}
+body .access button.dpTrigger {
+  width: 100%;
+  height: 48px;
+  font-size: 14px;
+  filter: none;
+}
+body .dpTrigger small,
+body .dpPanel small {
+  display: block;
+  color: var(--dp-soft);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+.dpBadge {
+  background: #e2ebff;
+  color: #224aac;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  flex: none;
+  overflow: hidden;
+  font-weight: 670;
+}
+.dpBadge img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+.dpBadge[data-tone="1"] {
+  background: #eae4ff;
+  color: #653da9;
+}
+.dpBadge[data-tone="2"] {
+  background: #d3f6ed;
+  color: #076451;
+}
+.dpBadge[data-tone="3"] {
+  background: #ffebcd;
+  color: #904810;
+}
+body .dpPanel {
+  position: fixed;
+  z-index: 1000;
+  margin: 0;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--dp-edge);
+  border-radius: 15px;
+  box-shadow:
+    0 16px 42px #0a215721,
+    0 2px 7px #0a21570d;
+  background: var(--dp-bg);
+  color: var(--dp-text);
+  font:
+    500 13px/1.45 Inter,
+    sans-serif;
+  overflow: hidden;
+}
+.dpPanel .dpCaption {
+  padding: 7px 10px;
+  color: var(--dp-soft);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.dpPanel .dpList {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #9fb0c666 transparent;
+}
+body .dpPanel button {
+  width: 100%;
+  min-height: 39px;
+  border-radius: 9px;
+  background: none;
+  color: var(--dp-text);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: left;
+  font:
+    500 13px/1.4 Inter,
+    sans-serif;
+  padding: 9px 11px;
+  border: 0;
+  margin: 1px 0;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+body .dpPanel button > span {
+  overflow-wrap: anywhere;
+}
+body .dpPanel button:enabled:hover,
+body .dpPanel button:focus-visible {
+  background: var(--dp-hover);
+}
+body .dpPanel button:focus-visible {
+  outline: 2px solid #749fed;
+  outline-offset: -2px;
+}
+body .dpPanel button[aria-selected="true"] {
+  background: var(--dp-on);
+  color: var(--dp-blue);
+  font-weight: 650;
+  box-shadow: inset 3px 0 0 var(--dp-blue);
+}
+.dpPanel svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--dp-soft);
+}
+.dpPanel [aria-selected="true"] svg {
+  color: var(--dp-blue);
+}
+.dpPanel [aria-selected="true"]::after {
+  content: "";
+  width: 6px;
+  height: 10px;
+  margin-left: auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translateY(-2px);
+}
+.dpCheck {
+  display: none;
+  stroke-width: 2.5;
+}
+.dpDot {
+  height: 9px;
+  width: 9px;
+  margin: 0 4px;
+  border-radius: 50%;
+  background: #4687eb;
+  flex: none;
+}
+.dpDot[data-tone="1"] {
+  background: #9e72ea;
+}
+.dpDot[data-tone="2"] {
+  background: #1ebc99;
+}
+.dpDot[data-tone="3"] {
+  background: #eda54a;
+}
+.dpDot[data-tone="4"] {
+  background: #de7895;
+}
+.dpFind,
+.dpYear {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 9px 9px;
+  border-bottom: 1px solid var(--dp-edge);
+  margin-bottom: 5px;
+  flex: none;
+}
+body .dpPanel input {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 5px 0;
+  color: var(--dp-text);
+  font-size: 13px;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  outline: none;
+}
+.dpPanel input::placeholder {
+  color: var(--dp-soft);
+}
+.dpPanel .dpList p {
+  padding: 14px;
+  margin: 0;
+  background: none;
+  color: var(--dp-soft);
+  text-align: center;
+}
+.dpYear input {
+  text-align: center;
+  font-weight: 650;
+}
+body .dpYear button {
+  width: 34px;
+  min-height: 30px;
+  padding: 6px;
+  justify-content: center;
+}
+.dpCalendar .dpList {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+body .dpCalendar .dpList button {
+  justify-content: center;
+}
+.manager .rFilters .dpTrigger {
+  width: 100%;
+}
+.manager .rFilters > .dpTrigger {
+  width: auto;
+  flex: 1;
+}
+.manager .topnav .dpTrigger {
+  min-width: 142px;
+}
+.manager .pager .dpTrigger {
+  min-height: 34px;
+  height: auto;
+  width: auto;
+}
+.manager label .dpTrigger {
+  margin-top: 8px;
+  width: 100%;
+}
+.manager .reviewPicker button.dpTrigger {
+  width: 100%;
+  padding: 10px;
+  min-height: 76px;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: normal;
+}
+.manager .reviewPicker button.dpTrigger > span:not(.dpBadge) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.manager .reviewPicker .dpBadge {
+  width: 49px;
+  height: 49px;
+  font-size: 17px;
+}
+.manager .reviewPicker small span {
+  display: block;
+}
+.manager .reviewPicker small {
+  margin-top: 3px;
+  font-size: 12px;
+}
+.manager .directory .tools .dpTrigger {
+  margin-left: auto;
+}
+.manager .directory .tools .dpTrigger:before {
+  display: none;
+}
+.manager .directory .tools .dpTrigger svg {
+  display: block;
+}
+body .accountPopup,
+body .rowPopup {
+  border-radius: 15px;
+  box-shadow:
+    0 16px 42px #0a215721,
+    0 2px 7px #0a21570d;
+}
+body .rowPopup button {
+  padding: 10px 12px;
+}
+@media (max-width: 650px) {
+  body .dpPanel input {
+    font-size: 16px;
+  }
+  .manager .directory .tools .dpTrigger {
+    margin-left: 0;
+    width: 100%;
+  }
+  .manager .pager .dpTrigger {
+    padding: 5px 7px;
+    gap: 4px;
+  }
+  .manager .pager .dpTrigger svg:first-child {
+    display: none;
+  }
+  .manager .topnav .dpTrigger {
+    min-width: 0;
+    flex: 1;
+  }
+  .manager .rFilters > .dpTrigger {
+    width: 100%;
+  }
+  .manager .rPick button.dpTrigger {
+    padding: 8px;
+  }
+  .manager .rPick button.dpTrigger svg:first-child {
+    display: none;
+  }
+  .manager .rPick button.dpTrigger span {
+    white-space: normal;
+  }
+  .manager .between .dpTrigger {
+    padding: 0 7px;
+    gap: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .dpTrigger,
+  body .dpTrigger svg,
+  body .dpPanel button {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 650px) {
+  body .dpPanel {
+    border-radius: 13px;
+    box-shadow: 0 14px 34px #071c3b38;
+  }
+  body .dpPanel button {
+    min-height: 43px;
+    font-size: 14px;
+  }
+}
