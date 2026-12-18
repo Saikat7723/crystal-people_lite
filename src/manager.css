@@ -238,7 +238,7 @@
 }
 .manager .tiles p {
   font-size: clamp(11px, 0.92vw, 15px);
-  white-space: nowrap;
+  text-wrap: balance;
 }
 .manager .tiles small {
   position: absolute;
@@ -428,7 +428,8 @@
 }
 .night .metrics,
 .night .coach,
-.night .coach p {
+.night .coach p,
+.night .coach ol {
   background: var(--bg);
   color: var(--text);
 }
@@ -477,6 +478,7 @@
   .manager .tiles button {
     padding: 12px 9px;
     gap: 6px;
+    flex-wrap: wrap;
   }
   .insights {
     grid-template-columns: 1.35fr 1fr;
@@ -663,6 +665,11 @@
     gap: 5px;
     justify-content: center;
   }
+}
+.manager .directory {
+  container: directory / inline-size;
+}
+@container directory (width < 960px) {
   .manager .directory table,
   .manager .directory tbody {
     display: block;
@@ -673,13 +680,14 @@
   }
   .manager .directory thead tr {
     display: flex;
+    flex-wrap: wrap;
   }
   .manager .directory thead th:last-child {
     display: none;
   }
   .manager .directory tbody tr {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 9px 0;
     border-bottom: 1px solid var(--line);
   }
@@ -689,7 +697,6 @@
     padding: 5px;
     font-size: 12px;
   }
-  .manager .directory tbody td:first-child,
   .manager .directory tbody td:last-child {
     grid-column: span 2;
   }
@@ -703,12 +710,9 @@
     content: "Trend ";
   }
   .manager .directory tbody td:nth-child(6) {
-    grid-area: 1/2;
+    grid-area: 1 / 2;
     text-align: right;
     align-self: center;
-  }
-  .manager .directory tbody td:first-child {
-    grid-area: 1/1;
   }
   .manager .directory tbody td:last-child > div > button {
     flex: 1;
@@ -720,6 +724,8 @@
   .manager .identity {
     gap: 5px;
   }
+}
+@media (max-width: 650px) {
   .manager .departments {
     grid-template-columns: 1fr;
   }
@@ -1361,16 +1367,18 @@ body:has(.staffDrawer[open]) {
     padding: 16px;
   }
 }
-@media (max-width: 650px) {
+@container directory (width < 960px) {
+  .manager .directory .scroll {
+    min-height: 0;
+  }
   .manager .directory table {
     min-width: 0;
   }
   .manager .directory th {
     width: auto !important;
   }
-  .manager .directory .scroll {
-    min-height: 0;
-  }
+}
+@media (max-width: 650px) {
   .directory .tools .choiceTrigger {
     grid-column: span 2;
   }
@@ -1383,12 +1391,13 @@ body:has(.staffDrawer[open]) {
   .staffStats h3 {
     font-size: 14px;
   }
+}
+@container directory (width < 960px) {
   .manager .directory .identity .moreTrigger {
     flex: 0 0 32px;
   }
-  .directory tbody td:first-child {
-    grid-area: 1/1/2/3;
-    padding-right: 115px;
+  .manager .directory tbody td:first-child {
+    grid-area: 1 / 1;
   }
   .manager .directory thead th {
     white-space: nowrap;
@@ -1399,6 +1408,23 @@ body:has(.staffDrawer[open]) {
   .manager .directory .identity > button {
     min-width: 0;
   }
+}
+/* Give the identity and status separate rows on narrow phones. */
+@container directory (width < 460px) {
+  .manager .directory tbody td:first-child {
+    grid-column: 1 / -1;
+  }
+  .manager .directory tbody td:nth-child(6) {
+    grid-area: 2 / 1 / 3 / -1;
+    text-align: left;
+  }
+  .manager .directory tbody td:first-child .identity b {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+}
+@media (max-width: 650px) {
   .manager .sheet fieldset button {
     width: auto;
   }

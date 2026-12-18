@@ -467,7 +467,7 @@ body {
 .centerBrand {
   z-index: 51;
 }
-@media (max-width: 850px) {
+@media (max-width: 850px), (max-height: 500px) and (max-width: 1024px) {
   .access {
     display: flex;
     flex-direction: column;
@@ -507,6 +507,17 @@ body {
   .access input,
   .access select {
     font-size: 16px;
+  }
+}
+@media (max-height: 500px) {
+  .storyInner {
+    padding-block: 10px;
+  }
+  .signin {
+    padding-block: 16px;
+  }
+  .signin form {
+    --gap: 12px;
   }
 }
 @media (max-width: 420px) {

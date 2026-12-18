@@ -639,6 +639,16 @@ progress {
     width: auto;
     padding: 10px;
   }
+  .employee aside nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .employee aside nav button {
+    white-space: normal;
+    justify-content: center;
+    padding: 8px 4px;
+    min-height: 44px;
+  }
   article {
     padding: 15px;
   }
@@ -666,6 +676,27 @@ progress {
   .metrics div {
     font-size: 11px;
     padding: 0 2%;
+  }
+}
+
+@media (max-width: 520px) {
+  .employee aside nav button {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+  }
+}
+@media (min-width: 851px) {
+  .employee aside {
+    overflow-y: auto;
+  }
+}
+@media (pointer: coarse) {
+  .shell :is(input, textarea, select) {
+    font-size: max(16px, 1rem);
+  }
+  .shell aside nav button {
+    min-height: 44px;
   }
 }
 
